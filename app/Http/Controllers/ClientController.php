@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use Illuminate\Http\Request;
+use App\Models\ClientLedgerEntry;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class ClientController extends Controller
 {
@@ -47,7 +50,37 @@ class ClientController extends Controller
 
     public function show(Client $client)
     {
-        $client->load(['projects' => fn ($q) => $q->withCount('documents')->latest()]);
+        $client->load([
+            'projects'      => fn ($q) => $q->withCount('documents')->latest(),
+            'ledgerEntries' => fn ($q) => $q->with('project')->latest('created_at'),
+        ]);
+
         return view('clients.show', compact('client'));
+    }
+
+    public function recordPayment(Request $request, Client $client)
+    {
+        $validated = $request->validate([
+            'amount'       => 'required|numeric|min:0.01',
+            'project_id'   => 'nullable|exists:projects,id',
+            'reference_no' => 'nullable|string|max:100',
+            'note'         => 'nullable|string|max:255',
+        ]);
+
+        DB::transaction(function () use ($validated, $client) {
+            ClientLedgerEntry::create([
+                'client_id'    => $client->id,
+                'project_id'   => $validated['project_id'] ?? null,
+                'type'         => 'PAYMENT',
+                'amount'       => -$validated['amount'],
+                'reference_no' => $validated['reference_no'] ?? ('CPAY-' . now()->format('YmdHis')),
+                'note'         => $validated['note'] ?? 'Client payment received',
+                'created_by'   => Auth::id(),
+            ]);
+
+            $client->decrement('current_balance', $validated['amount']);
+        });
+
+        return back()->with('success', 'Payment of ৳' . number_format($validated['amount'], 2) . ' received and logged to client ledger.');
     }
 }

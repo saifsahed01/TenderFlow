@@ -1,4 +1,3 @@
-// app/Models/ProcurementItem.php
 <?php
 
 namespace App\Models;

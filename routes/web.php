@@ -6,6 +6,9 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\VendorController;
+use App\Http\Controllers\ProcurementController;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -45,6 +48,20 @@ Route::middleware('auth')->group(function () {
     Route::post('/documents/{document}/cancel', [DocumentController::class, 'cancel'])->name('documents.cancel');
 
     Route::get('/documents/{document}/pdf', [DocumentController::class, 'exportPdf'])->name('documents.pdf');
+    
+
+    Route::get('/vendors', [VendorController::class, 'index'])->name('vendors.index');
+    Route::get('/vendors/create', [VendorController::class, 'create'])->name('vendors.create');
+    Route::post('/vendors', [VendorController::class, 'store'])->name('vendors.store');
+    Route::get('/vendors/{vendor}', [VendorController::class, 'show'])->name('vendors.show');
+    Route::post('/vendors/{vendor}/payments', [VendorController::class, 'recordPayment'])->name('vendors.payments.store');
+
+    Route::get('/procurements', [ProcurementController::class, 'index'])->name('procurements.index');
+    Route::get('/procurements/create', [ProcurementController::class, 'create'])->name('procurements.create');
+    Route::post('/procurements', [ProcurementController::class, 'store'])->name('procurements.store');
+    Route::get('/procurements/{procurement}', [ProcurementController::class, 'show'])->name('procurements.show');
+
+    Route::post('/clients/{client}/payments', [ClientController::class, 'recordPayment'])->name('clients.payments.store');
 });
 
 require __DIR__.'/auth.php';

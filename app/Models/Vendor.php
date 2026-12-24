@@ -1,4 +1,3 @@
-// app/Models/Vendor.php
 <?php
 
 namespace App\Models;

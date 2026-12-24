@@ -1,4 +1,3 @@
-// app/Models/DocumentItemSerial.php
 <?php
 
 namespace App\Models;

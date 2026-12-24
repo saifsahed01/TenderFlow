@@ -1,4 +1,3 @@
-// app/Models/Document.php
 <?php
 
 namespace App\Models;

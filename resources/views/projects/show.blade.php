@@ -23,13 +23,17 @@
                     class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">
                         + New Quotation (POS)
                 </a>
-                <a href="{{ route('documents.show', $doc) }}" class="ml-3 text-indigo-600 hover:underline text-xs font-medium">
-                    Open
-                </a>
             </div>
 
             <div class="divide-y divide-gray-200 text-sm">
                 @forelse($project->documents as $doc)
+                    <div class="text-right">
+                        <span class="font-semibold">৳{{ number_format($doc->grand_total, 2) }}</span>
+                        <span class="ml-3 text-xs font-semibold text-indigo-600">{{ $doc->status }}</span>
+                        <a href="{{ route('documents.show', $doc) }}" class="ml-3 text-indigo-600 hover:underline text-xs font-medium">
+                            Open
+                        </a>
+                    </div>
                     <div class="py-3 flex justify-between items-center">
                         <div>
                             <span class="px-2 py-0.5 text-xs font-semibold rounded bg-gray-100 text-gray-800">{{ $doc->type }}</span>

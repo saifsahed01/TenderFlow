@@ -1,4 +1,3 @@
-// app/Models/VendorLedgerEntry.php
 <?php
 
 namespace App\Models;
