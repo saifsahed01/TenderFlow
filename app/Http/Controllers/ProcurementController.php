@@ -114,6 +114,8 @@ class ProcurementController extends Controller
                     'procurement_id'   => $proc->id,
                     'product_id'       => $row['product_id'],
                     'quantity'         => $row['quantity'],
+                    'qty_ordered'      => $row['quantity'], 
+                    'unit_base_cost'   => $row['unit_cost'],
                     'unit_cost'        => $row['unit_cost'],
                     'allocated_extra'  => round($allocatedExtra, 2),
                     'unit_landed_cost' => $unitLandedCost,

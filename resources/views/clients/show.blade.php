@@ -3,7 +3,17 @@
         <div class="flex justify-between items-center">
             <div>
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $client->name }}</h2>
-                <p class="text-sm text-gray-500">{{ $client->organization ?? 'Client Account' }} • Balance: ৳{{ number_format($client->current_balance, 2) }}</p>
+                <p class="text-sm text-gray-500">
+                    {{ $client->organization ?? 'Client Account' }} •
+                    @if($client->current_balance > 0)
+                        Receivable: <strong class="text-red-600">৳{{ number_format($client->current_balance, 2) }}</strong>
+                    @elseif($client->current_balance < 0)
+                        Advance / Credit: <strong class="text-green-600">৳{{ number_format(abs($client->current_balance), 2) }}</strong>
+                        <span class="text-xs text-gray-400">(Receivable: ৳0.00)</span>
+                    @else
+                        <strong class="text-gray-700">Settled (৳0.00)</strong>
+                    @endif
+                </p>
             </div>
             <a href="{{ route('projects.create', ['client_id' => $client->id]) }}"
                class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">
@@ -16,6 +26,27 @@
         @if(session('success'))
             <div class="p-4 bg-green-50 text-green-800 rounded-md text-sm">{{ session('success') }}</div>
         @endif
+
+        @php
+            $totalBilled = $client->ledgerEntries->where('amount', '>', 0)->sum('amount');
+            $totalPaid   = abs($client->ledgerEntries->where('amount', '<', 0)->sum('amount'));
+        @endphp
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-4 shadow-sm rounded-lg">
+                <p class="text-xs uppercase text-gray-500">Total Billed</p>
+                <p class="text-xl font-bold text-gray-900">৳{{ number_format($totalBilled, 2) }}</p>
+            </div>
+            <div class="bg-white p-4 shadow-sm rounded-lg">
+                <p class="text-xs uppercase text-gray-500">Total Received</p>
+                <p class="text-xl font-bold text-green-600">৳{{ number_format($totalPaid, 2) }}</p>
+            </div>
+            <div class="bg-white p-4 shadow-sm rounded-lg">
+                <p class="text-xs uppercase text-gray-500">{{ $client->current_balance >= 0 ? 'Receivable Balance' : 'Credit / Overpaid' }}</p>
+                <p class="text-xl font-bold {{ $client->current_balance > 0 ? 'text-red-600' : 'text-green-600' }}">
+                    ৳{{ number_format(abs($client->current_balance), 2) }}
+                </p>
+            </div>
+        </div>
 
         <div class="bg-white p-6 shadow-sm rounded-lg">
             <h3 class="text-md font-semibold text-gray-800 mb-4">Tender Projects ({{ $client->projects->count() }})</h3>
