@@ -3,6 +3,9 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\DocumentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,6 +26,25 @@ Route::middleware('auth')->group(function () {
     Route::post('/products/{product}/serials', [ProductController::class, 'addSerials'])->name('products.serials.store');
     Route::post('/units/{unit}/defective', [ProductController::class, 'markDefective'])->name('units.defective');
     Route::get('/serial-lookup', [ProductController::class, 'lookupSerial'])->name('serials.lookup');
+    Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
+    Route::get('/clients/create', [ClientController::class, 'create'])->name('clients.create');
+    Route::post('/clients', [ClientController::class, 'store'])->name('clients.store');
+    Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
+    Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+
+    Route::get('/projects/{project}/documents/create', [DocumentController::class, 'create'])->name('documents.create');
+    Route::post('/projects/{project}/documents', [DocumentController::class, 'store'])->name('documents.store');
+    Route::get('/documents/{document}', [DocumentController::class, 'show'])->name('documents.show');
+    Route::post('/documents/{document}/revise', [DocumentController::class, 'createRevision'])->name('documents.revise');
+    Route::post('/documents/{document}/approve', [DocumentController::class, 'approveQuotation'])->name('documents.approve');
+    Route::post('/documents/{document}/challan', [DocumentController::class, 'createChallan'])->name('documents.challan');
+    Route::post('/documents/{document}/bill', [DocumentController::class, 'createBill'])->name('documents.bill');
+    Route::post('/documents/{document}/cancel', [DocumentController::class, 'cancel'])->name('documents.cancel');
+
+    Route::get('/documents/{document}/pdf', [DocumentController::class, 'exportPdf'])->name('documents.pdf');
 });
 
 require __DIR__.'/auth.php';
