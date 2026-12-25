@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
@@ -8,15 +9,22 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\VendorController;
 use App\Http\Controllers\ProcurementController;
+use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\ReportController;
 
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+
+
+
+
+
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -62,6 +70,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/procurements/{procurement}', [ProcurementController::class, 'show'])->name('procurements.show');
 
     Route::post('/clients/{client}/payments', [ClientController::class, 'recordPayment'])->name('clients.payments.store');
+
+    Route::get('/audits', [AuditLogController::class, 'index'])->name('audits.index');
+    
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 });
 
 require __DIR__.'/auth.php';

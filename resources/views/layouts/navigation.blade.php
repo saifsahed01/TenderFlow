@@ -35,6 +35,12 @@
                     <x-nav-link :href="route('procurements.index')" :active="request()->routeIs('procurements.*')">
                         {{ __('Procurements') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('audits.index')" :active="request()->routeIs('audits.*')">
+                        {{ __('Audit Log') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')">
+                        {{ __('Reports') }}
+                    </x-nav-link>
                 </div>
             </div>
 
