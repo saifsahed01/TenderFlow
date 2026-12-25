@@ -33,7 +33,7 @@ class DashboardController extends Controller
         $totalPayables    = Vendor::where('current_balance', '>', 0)->sum('current_balance');
 
         // 4. Active Tender Projects
-        $activeProjectsCount = Project::whereNotIn('status', ['CLOSED', 'COMPLETED', 'CANCELLED'])->count();
+        $activeProjectsCount = Project::whereIn('status', ['OPEN', 'WON', 'IN_PROGRESS'])->count();
         $recentProjects = Project::with('client')
             ->latest()
             ->take(5)

@@ -107,6 +107,29 @@
             <x-responsive-nav-link :href="route('serials.lookup')" :active="request()->routeIs('serials.lookup')">
                 {{ __('Serial Lookup') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('clients.index')" :active="request()->routeIs('clients.*')">
+                {{ __('Clients') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('projects.index')" :active="request()->routeIs('projects.*')">
+                {{ __('Projects') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('vendors.index')" :active="request()->routeIs('vendors.*')">
+                {{ __('Vendors') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('procurements.index')" :active="request()->routeIs('procurements.*')">
+                {{ __('Procurements') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('deficits.index')" :active="request()->routeIs('deficits.*')">
+                {{ __('Deficits') }}
+            </x-responsive-nav-link>
+            @role('admin')
+                <x-responsive-nav-link :href="route('audits.index')" :active="request()->routeIs('audits.*')">
+                    {{ __('Audit Log') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')">
+                    {{ __('Reports') }}
+                </x-responsive-nav-link>
+            @endrole
         </div>
 
         <!-- Responsive Settings Options -->

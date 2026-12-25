@@ -18,11 +18,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// $middleware->alias([
-//     'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
-//     'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
-//     'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
-// ]);
+
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/audits', [AuditLogController::class, 'index'])->name('audits.index');
@@ -81,10 +77,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/procurements/{procurement}', [ProcurementController::class, 'show'])->name('procurements.show');
 
     Route::post('/clients/{client}/payments', [ClientController::class, 'recordPayment'])->name('clients.payments.store');
-
-    Route::get('/audits', [AuditLogController::class, 'index'])->name('audits.index');
-    
-    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 
     Route::get('/deficits', [DeficitController::class, 'index'])->name('deficits.index');
 });
