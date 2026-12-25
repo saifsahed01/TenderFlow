@@ -33,5 +33,3 @@
 - [ ] **FR-10:** Defective stock isolation action & low-stock threshold badges.
 - [ ] Wire `StockService` into controllers.
 
-### Evidence / Demo Notes
-- (Add screenshots or GIFs in `docs/sprints/` after testing.)

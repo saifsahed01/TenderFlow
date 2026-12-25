@@ -7,6 +7,8 @@ use App\Models\Product;
 use App\Models\ProductUnit;
 use App\Models\Project;
 use App\Models\Vendor;
+use App\Models\ClientLedgerEntry;
+use App\Models\VendorLedgerEntry;
 
 class DashboardController extends Controller
 {
@@ -37,6 +39,32 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+
+
+        // 1. Inventory Status Breakdown (Doughnut Chart)
+        $unitStatusCounts = ProductUnit::selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        // 2. Project Status Breakdown (Pie Chart)
+        $projectStatusCounts = Project::selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        // 3. Monthly Revenue vs Procurement (Last 6 Months Bar Chart)
+        $months = collect(range(5, 0))->map(fn ($i) => now()->subMonths($i));
+
+        $monthlyLabels = $months->map(fn ($d) => $d->format('M Y'))->values();
+        $monthlyRevenue = $months->map(fn ($d) => (float) ClientLedgerEntry::whereYear('created_at', $d->year)
+            ->whereMonth('created_at', $d->month)
+            ->where('amount', '>', 0)
+            ->sum('amount'))->values();
+
+        $monthlySpend = $months->map(fn ($d) => (float) VendorLedgerEntry::whereYear('created_at', $d->year)
+            ->whereMonth('created_at', $d->month)
+            ->where('amount', '>', 0)
+            ->sum('amount'))->values();
+
         return view('dashboard', compact(
             'stockValuation',
             'availableUnitsCount',
@@ -44,7 +72,14 @@ class DashboardController extends Controller
             'totalReceivables',
             'totalPayables',
             'activeProjectsCount',
-            'recentProjects'
+            'recentProjects',
+            'unitStatusCounts',
+            'projectStatusCounts',
+            'monthlyLabels',
+            'monthlyRevenue',
+            'monthlySpend',
         ));
+
+        
     }
 }

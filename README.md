@@ -1,58 +1,182 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TenderFlow — B2B Tender POS & Serialized Inventory ERP
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**TenderFlow** is a full-stack B2B Tender Point-of-Sale (POS) and Serialized Inventory ERP built with Laravel, MySQL, Tailwind CSS, and Chart.js. It unifies the entire tender lifecycle—from **Quotation** to **Challan** to **Final Bill**—alongside serial-level unit tracking, landed-cost procurement, dual-sided accounting ledgers, automated deficit detection, RBAC, and executive analytics.
 
-## About Laravel
+## Key Features (20/20 SRS Requirements)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 1. Tri-Document Tender POS Engine
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* **Quotation → Challan → Final Bill** sequential workflow with versioning (`is_latest` tracking).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+* Support for line-item quantities, VAT/tax controls, unit cost snapshots, and PDF serial manifests.
 
-## Learning Laravel
+* Automated status progression across projects (`OPEN`, `WON`, `LOST`, `FULFILLED`).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 2. Serialized Inventory Management
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* Tracks every individual physical unit by serial number through its full lifecycle: `AVAILABLE`, `SOFT_RESERVED`, `DISPATCHED`, `SOLD`, and `DEFECTIVE`.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+* Instant warranty and serial lifecycle lookup.
 
-## Agentic Development
+* Immutable movement logging (`stock_movements`) including return reversals.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 3. Procurement, Landed Cost & Automated Deficit Detection
 
-```bash
-composer require laravel/boost --dev
+* **Deficit Detection & Buying Lists (FR-11):** Automatically compares `AVAILABLE` serialized stock against required quantities in active `DRAFT` / `APPROVED` Quotations, flagging `SHORTAGE` and `LOW STOCK` items with one-click procurement creation.
 
-php artisan boost:install
+* **Landed-Cost Allocation:** Allocates procurement overhead into unit landed cost and Weighted Average Cost (WAC) inventory valuation.
+
+### 4. Dual-Sided Accounting Ledgers & Audit Trail
+
+* **Client Ledger (FR-13):** Records billed invoices (`+amount`) and incoming payments (`-amount`) with real-time running balances.
+
+* **Vendor Ledger (FR-14):** Records procurement liabilities (`+amount`) and outgoing vendor payouts (`-amount`) with running balance reconciliation.
+
+* **System Audit Logging (FR-16):** Automated before/after state tracking (`old_values` / `new_values`) on critical models using `owen-it/laravel-auditing`.
+
+### 5. Analytics, Executive Dashboard & Reporting
+
+* **Executive Dashboard:** Live **Chart.js** visualizations including:
+
+  * *Inventory Unit Status* (Doughnut Chart)
+
+  * *Projects by Status* (Pie Chart)
+
+  * *Revenue vs. Procurement — Last 6 Months* (Bar Chart)
+
+* **Financial Summary Reports (FR-15):** Date-filterable KPIs for Billed Revenue, Collections, Procurement Spend, Payouts, Net Cash Flow, Receivables, Payables, and Inventory Valuation.
+
+* **Project Profitability Analytics (FR-17):** Interactive Chart.js bar chart comparing **Revenue**, **Cost**, and **Gross Profit** per project.
+
+* **Product Velocity Reporting (FR-18):** Classifies inventory as **Fast-Moving**, **Moderate**, or **Dead Stock** over selectable `30 / 60 / 90 / 365`-day windows.
+
+### 6. Role-Based Access Control (RBAC)
+
+* Powered by `spatie/laravel-permission` with three SRS roles:
+
+  * **`admin`**: Full access to all modules including **Audit Log** (`/audits`) and **Reports** (`/reports`).
+
+  * **`sales`**: Manages clients, projects, quotations, challans, and bills (restricted from `/audits` and `/reports`).
+
+  * **`storekeeper`**: Manages inventory units, serial dispatch, procurements, and stock deficits (restricted from `/audits` and `/reports`).
+
+## Tech Stack
+
+| Layer | Technology | 
+| ----- | ----- | 
+| **Backend** | Laravel 11 / 13, PHP 8.3+ | 
+| **Database** | MySQL | 
+| **Frontend** | Blade, Tailwind CSS, Alpine.js, Chart.js | 
+| **Authentication & RBAC** | Laravel Breeze, `spatie/laravel-permission` | 
+| **Auditing** | `owen-it/laravel-auditing` | 
+| **Build Tool** | Vite | 
+
+## Local Setup & Installation
+
+### Prerequisites
+
+* PHP >= 8.3 with required Laravel extensions
+
+* Composer
+
+* Node.js & NPM
+
+* MySQL 8.0+
+
+### 1. Clone the Repository
+
+```
+git clone https://github.com/your-username/tenderflow.git
+cd tenderflow
+
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependencies
 
-## Contributing
+```
+composer install
+npm install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
 
-## Code of Conduct
+### 3. Configure Environment
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```
+cp .env.example .env
+php artisan key:generate
 
-## Security Vulnerabilities
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Update your `.env` file with your MySQL database credentials:
 
-## License
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=tenderflow
+DB_USERNAME=root
+DB_PASSWORD=
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+
+### 4. Run Migrations & Build Assets
+
+```
+php artisan migrate
+npm run build
+
+```
+
+*(For active development, run `npm run dev` in a separate terminal.)*
+
+### 5. Set Up Roles & Assign Admin User
+
+Run Tinker to seed the three RBAC roles and assign `admin` to your first registered account:
+
+```
+php artisan tinker
+
+```
+
+```
+use Spatie\Permission\Models\Role;
+use App\Models\User;
+
+Role::firstOrCreate(['name' => 'admin']);
+Role::firstOrCreate(['name' => 'sales']);
+Role::firstOrCreate(['name' => 'storekeeper']);
+
+User::find(1)?->assignRole('admin');
+exit
+
+```
+
+### 6. Start the Application
+
+```
+php artisan optimize:clear
+php artisan serve
+
+```
+
+Visit **`http://localhost:8000`** in your browser.
+
+## Key Routes
+
+| Route | Access | Description | 
+| ----- | ----- | ----- | 
+| `/` | Public | Branded TenderFlow landing page | 
+| `/dashboard` | Authenticated | Executive dashboard with live Chart.js analytics | 
+| `/deficits` | Authenticated | Automated stock deficit detection & buying list | 
+| `/procurements` | Authenticated | Vendor procurement & landed-cost allocation | 
+| `/reports` | `admin` only | Financial KPIs, Project Profitability chart & Product Velocity | 
+| `/audits` | `admin` only | System-wide audit trail with before/after diffs | 
+
+## Sprint & Release History
+
+* **Sprints 1–4:** Core database schema, serialized inventory, procurement workflow with landed-cost allocation, and tri-document engine (Quotation, Challan, Bill).
+
+* **Sprint 5 (`v0.5-sprint5`):** Dual-sided Client & Vendor ledgers, financial summary reports foundation, and automated audit logging.
+
+* **Sprint 6 (`v0.6-sprint6` / `v1.0-final`):** Strict RBAC (`spatie/laravel-permission`), automated deficit detection, Chart.js profitability & product velocity reports, custom landing page, `User` model `$fillable` fix, and dashboard charts.
+

@@ -99,5 +99,100 @@
                 </tbody>
             </table>
         </div>
+        {{-- FR-17: Project Profitability Chart --}}
+        <div class="bg-white shadow-sm rounded-lg p-6">
+            <h3 class="text-md font-semibold text-gray-800 mb-4">Project Profitability (Revenue vs. Cost)</h3>
+            <div class="h-72">
+                <canvas id="profitabilityChart"></canvas>
+            </div>
+        </div>
+
+        {{-- FR-18: Product Velocity Reporting --}}
+        <div class="bg-white shadow-sm rounded-lg overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-md font-semibold text-gray-800">Product Velocity (Last {{ $days }} Days)</h3>
+                <form method="GET" action="{{ route('reports.index') }}" class="flex items-center gap-2">
+                    <input type="hidden" name="from" value="{{ $from }}">
+                    <input type="hidden" name="to" value="{{ $to }}">
+                    <select name="days" onchange="this.form.submit()" class="rounded-md border-gray-300 text-xs">
+                        @foreach([30, 60, 90, 365] as $option)
+                            <option value="{{ $option }}" @selected($days === $option)>Last {{ $option }} days</option>
+                        @endforeach
+                    </select>
+                </form>
+            </div>
+            <table class="min-w-full divide-y divide-gray-200 text-sm">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs uppercase text-gray-500">Product</th>
+                        <th class="px-6 py-3 text-right text-xs uppercase text-gray-500">Units Sold</th>
+                        <th class="px-6 py-3 text-right text-xs uppercase text-gray-500">Available</th>
+                        <th class="px-6 py-3 text-center text-xs uppercase text-gray-500">Classification</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @forelse($productVelocity as $item)
+                        <tr>
+                            <td class="px-6 py-3 font-medium text-gray-900">
+                                {{ $item['name'] }}
+                                <span class="block text-xs font-mono text-gray-400">{{ $item['sku'] }}</span>
+                            </td>
+                            <td class="px-6 py-3 text-right text-gray-700">{{ $item['sold'] }}</td>
+                            <td class="px-6 py-3 text-right text-gray-700">{{ $item['available'] }}</td>
+                            <td class="px-6 py-3 text-center">
+                                <span class="px-2 py-0.5 text-xs font-semibold rounded
+                                    {{ $item['category'] === 'Fast-Moving' ? 'bg-green-100 text-green-700' : '' }}
+                                    {{ $item['category'] === 'Moderate' ? 'bg-amber-100 text-amber-700' : '' }}
+                                    {{ $item['category'] === 'Dead Stock' ? 'bg-gray-100 text-gray-600' : '' }}">
+                                    {{ $item['category'] }}
+                                </span>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="px-6 py-6 text-center text-gray-500">No products found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const projects = @json($projectProfitability);
+                const ctx = document.getElementById('profitabilityChart');
+                if (!ctx || !projects.length) return;
+
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: projects.map(p => p.code),
+                        datasets: [
+                            {
+                                label: 'Revenue (৳)',
+                                data: projects.map(p => p.revenue),
+                                backgroundColor: 'rgba(79, 70, 229, 0.85)',
+                            },
+                            {
+                                label: 'Cost (৳)',
+                                data: projects.map(p => p.cost),
+                                backgroundColor: 'rgba(239, 68, 68, 0.75)',
+                            },
+                            {
+                                label: 'Gross Profit (৳)',
+                                data: projects.map(p => p.profit),
+                                backgroundColor: 'rgba(16, 185, 129, 0.85)',
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            });
+        </script>
     </div>
 </x-app-layout>

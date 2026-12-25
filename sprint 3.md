@@ -3,7 +3,6 @@
 - **Dates:** [Start Date] – [End Date]
 - **Status:** Completed
 - **Git Tag:** `v0.3-sprint3`
-- **Demo Video:** [Sprint 3 Walkthrough (~4m)](PASTE_YOUR_VIDEO_LINK_HERE)
 - **Sprint Goal:** Build Client and Tender Project management hubs, implement the dynamic Alpine.js POS ordering interface, and deliver the full Tri-Document Engine (`QUOTATION` → `CHALLAN` → `BILL`) with document versioning, stage-defined serial reservation, immutable cancellations, and print-ready DomPDF serial manifests.
 
 ---
@@ -42,10 +41,6 @@
 - Approved the Quotation (`SOFT_RESERVED`), issued a Delivery Challan (`DISPATCHED`), and generated a Final Bill (`SOLD` + 1-year warranty + `ClientLedgerEntry` created).
 - Exported the A4 PDF via **Print / PDF** and confirmed all assigned `S/N` serial numbers appeared in the Serial Manifest.
 
-### Screenshots
-*(Optional: drop screenshots into `docs/sprints/` and uncomment below)*
-<!-- ![POS Quotation](docs/sprints/sprint-3-pos.png) -->
-<!-- ![PDF Serial Manifest](docs/sprints/sprint-3-pdf.png) -->
 
 ---
 

@@ -11,12 +11,23 @@ use App\Http\Controllers\VendorController;
 use App\Http\Controllers\ProcurementController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\DeficitController;
 
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+// $middleware->alias([
+//     'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
+//     'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+//     'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
+// ]);
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/audits', [AuditLogController::class, 'index'])->name('audits.index');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+});
 
 
 
@@ -74,6 +85,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/audits', [AuditLogController::class, 'index'])->name('audits.index');
     
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+
+    Route::get('/deficits', [DeficitController::class, 'index'])->name('deficits.index');
 });
 
 require __DIR__.'/auth.php';

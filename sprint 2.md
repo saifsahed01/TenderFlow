@@ -3,7 +3,6 @@
 - **Dates:** [Start Date] – [End Date]
 - **Status:** Completed
 - **Git Tag:** `v0.2-sprint2`
-- **Demo Video:** [Sprint 2 Walkthrough (~3m)](PASTE_YOUR_VIDEO_LINK_HERE)
 - **Sprint Goal:** Wire up all Eloquent model relationships and build the core Inventory & Serial management UI—supporting unique serial tracking, warranty/RMA lifecycle lookup, defective stock isolation, and low-stock threshold alerts.
 
 ---
@@ -37,12 +36,6 @@
 - Marked a unit `DEFECTIVE` with a damage reason; verified status changed to `DEFECTIVE`, available count decremented, and a `MARK_DEFECTIVE` row appeared in `stock_movements`.
 - Searched the serial on `/serial-lookup` and confirmed both `PURCHASE_IN` (`+1`) and `MARK_DEFECTIVE` (`-1`) appear in the immutable movement ledger.
 
-### Screenshots
-*(Optional: drop screenshots into `docs/sprints/` and uncomment below)*
-<!-- ![Inventory List](docs/sprints/sprint-2-inventory.png) -->
-<!-- ![Serial Lookup](docs/sprints/sprint-2-lookup.png) -->
-
----
 
 ## Next Sprint Carryover (Sprint 3: POS & Tri-Document Engine)
 

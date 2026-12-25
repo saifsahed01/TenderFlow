@@ -3,7 +3,6 @@
 - **Dates:** [Start Date] – [End Date]
 - **Status:** Completed
 - **Git Tag:** `v0.4-sprint4`
-- **Demo Video:** [Sprint 4 Walkthrough (~3.5m)](PASTE_YOUR_VIDEO_LINK_HERE)
 - **Sprint Goal:** Build Vendor management, serialized Procurement order intake with proportional landed cost allocation (shipping, customs, and extra charges), automatic WAC recalculation, and immutable dual-sided Client & Vendor ledgers with payment recording.
 
 ---
@@ -36,12 +35,6 @@
 - Verified `vendor_ledger_entries` logged the `PURCHASE` debit and increased the vendor's payable balance; recorded a partial payment and confirmed the balance decremented cleanly.
 - Verified `client_ledger_entries` displayed the `BILL` debit from Sprint 3 and recorded a `PAYMENT` on `/clients/{id}`, reducing the client's receivable balance.
 
-### Screenshots
-*(Optional: drop screenshots into `docs/sprints/` and uncomment below)*
-<!-- ![Procurement Landed Cost](docs/sprints/sprint-4-procurement.png) -->
-<!-- ![Dual Ledger](docs/sprints/sprint-4-ledger.png) -->
-
----
 
 ## Next Sprint Carryover (Sprint 5: Dashboard, Reports & Audit Log)
 

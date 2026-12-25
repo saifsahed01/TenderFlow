@@ -45,6 +45,112 @@
             </div>
         </div>
 
+        {{-- Charts Row --}}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {{-- Inventory Status Doughnut --}}
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="text-sm font-semibold text-gray-800 mb-4">Inventory Unit Status</h3>
+                <div class="relative h-64 flex items-center justify-center">
+                    <canvas id="inventoryPieChart"></canvas>
+                </div>
+            </div>
+
+            {{-- Project Status Pie --}}
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="text-sm font-semibold text-gray-800 mb-4">Projects by Status</h3>
+                <div class="relative h-64 flex items-center justify-center">
+                    <canvas id="projectPieChart"></canvas>
+                </div>
+            </div>
+
+            {{-- Monthly Revenue vs Procurement Bar --}}
+            <div class="bg-white p-6 rounded-lg shadow-sm">
+                <h3 class="text-sm font-semibold text-gray-800 mb-4">Revenue vs. Procurement (6 Mo)</h3>
+                <div class="relative h-64">
+                    <canvas id="cashflowBarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                // 1. Inventory Status Doughnut Chart
+                const unitData = @json($unitStatusCounts);
+                const unitLabels = Object.keys(unitData);
+                const unitValues = Object.values(unitData);
+
+                if (unitLabels.length) {
+                    new Chart(document.getElementById('inventoryPieChart'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: unitLabels,
+                            datasets: [{
+                                data: unitValues,
+                                backgroundColor: ['#10b981', '#f59e0b', '#3b82f6', '#6366f1', '#ef4444'],
+                                borderWidth: 1,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom' } }
+                        }
+                    });
+                }
+
+                // 2. Project Status Pie Chart
+                const projectData = @json($projectStatusCounts);
+                const projectLabels = Object.keys(projectData);
+                const projectValues = Object.values(projectData);
+
+                if (projectLabels.length) {
+                    new Chart(document.getElementById('projectPieChart'), {
+                        type: 'pie',
+                        data: {
+                            labels: projectLabels,
+                            datasets: [{
+                                data: projectValues,
+                                backgroundColor: ['#6366f1', '#10b981', '#ef4444', '#f59e0b', '#64748b'],
+                                borderWidth: 1,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom' } }
+                        }
+                    });
+                }
+
+                // 3. Monthly Revenue vs Procurement Bar Chart
+                new Chart(document.getElementById('cashflowBarChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: @json($monthlyLabels),
+                        datasets: [
+                            {
+                                label: 'Billed (৳)',
+                                data: @json($monthlyRevenue),
+                                backgroundColor: 'rgba(79, 70, 229, 0.85)',
+                            },
+                            {
+                                label: 'Procured (৳)',
+                                data: @json($monthlySpend),
+                                backgroundColor: 'rgba(239, 68, 68, 0.75)',
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: { y: { beginAtZero: true } },
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            });
+        </script>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {{-- Low Stock Alerts --}}
             <div class="bg-white shadow-sm rounded-lg overflow-hidden">
