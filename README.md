@@ -86,7 +86,7 @@
 ### 1. Clone the Repository
 
 ```
-git clone https://github.com/your-username/tenderflow.git
+git clone https://github.com/saifsahed01/tenderflow.git
 cd tenderflow
 
 ```
